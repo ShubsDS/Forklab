@@ -6,9 +6,11 @@
 #include <sys/wait.h>
 #include <errno.h>
 
+extern char **environ;
+
 int my_system(const char *cmd) {
     if (cmd == NULL) {
-        return 1; // If cmd is NULL, return non-zero value
+        return 1; 
     }
 
     pid_t pid = fork();
@@ -17,7 +19,7 @@ int my_system(const char *cmd) {
     }
 
     if (pid == 0) {
-        //child process
+        //p
         char* argv[] = { "sh", "-c", (char *)cmd, NULL};
         execve("/bin/sh", argv, environ);
 
@@ -33,6 +35,7 @@ int my_system(const char *cmd) {
             }
             return -1; // waitpid failed
         }
+        break; // child successfully reaped
     }
     return status;
 }
